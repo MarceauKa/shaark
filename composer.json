@@ -77,9 +77,6 @@
             "Tests\\": "tests/"
         }
     },
-    "provide": {
-        "ext-imagick": "*"
-    },
     "minimum-stability": "dev",
     "prefer-stable": true,
     "scripts": {
