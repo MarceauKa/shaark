@@ -54,7 +54,12 @@ class AlbumController extends Controller
     public function update(StoreAlbumRequest $request, int $id)
     {
         /** @var Album $album */
-        $album = Album::findOrFail($id);
+        $album = Album::with('post')->findOrFail($id);
+
+        if ($album->post->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
         $data = collect($request->validated());
 
         $album->fill($data->only('title', 'content')->toArray());
@@ -83,6 +88,10 @@ class AlbumController extends Controller
     {
         /** @var Album $album */
         $album = Album::with('post')->findOrFail($id);
+
+        if ($album->post->user_id !== $request->user()->id) {
+            abort(403);
+        }
 
         $album->delete();
         $album->post->delete();

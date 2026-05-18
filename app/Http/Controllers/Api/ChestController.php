@@ -44,7 +44,12 @@ class ChestController extends Controller
 
     public function update(StoreChestRequest $request, int $id)
     {
-        $chest = Chest::findOrFail($id);
+        $chest = Chest::with('post')->findOrFail($id);
+
+        if ($chest->post->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
         $data = collect($request->validated());
 
         $chest->fill($data->only('title', 'content')->toArray());
@@ -67,6 +72,10 @@ class ChestController extends Controller
     {
         /** @var Chest $link */
         $chest = Chest::with('post')->findOrFail($id);
+
+        if ($chest->post->user_id !== $request->user()->id) {
+            abort(403);
+        }
 
         $chest->post->delete();
         $chest->delete();

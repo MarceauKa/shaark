@@ -67,7 +67,12 @@ class LinkController extends Controller
     public function update(StoreLinkRequest $request, int $id)
     {
         /** @var Link $link */
-        $link = Link::findOrFail($id);
+        $link = Link::with('post')->findOrFail($id);
+
+        if ($link->post->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
         $data = collect($request->validated());
 
         $link->fill($data->only([
@@ -99,6 +104,10 @@ class LinkController extends Controller
     {
         /** @var Link $link */
         $link = Link::with('post')->findOrFail($id);
+
+        if ($link->post->user_id !== $request->user()->id) {
+            abort(403);
+        }
 
         if ($link->hasArchive()) {
             Storage::disk('archives')->delete($link->archive);

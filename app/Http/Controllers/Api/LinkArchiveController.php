@@ -19,7 +19,11 @@ class LinkArchiveController extends Controller
     public function get(Request $request, int $id)
     {
         /** @var Link $link */
-        $link = Link::findOrFail($id);
+        $link = Link::with('post')->findOrFail($id);
+
+        if ($link->post->user_id !== $request->user()->id) {
+            abort(403);
+        }
 
         return response()->json([
             'download' => $link->hasArchive() ? route('link.archive.download', $link->id) : null,
@@ -30,7 +34,12 @@ class LinkArchiveController extends Controller
     public function store(Request $request, int $id)
     {
         /** @var Link $link */
-        $link = Link::findOrFail($id);
+        $link = Link::with('post')->findOrFail($id);
+
+        if ($link->post->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
         event(new LinkArchiveRequested($link, $request->get('type')));
 
         return response()->json([
@@ -42,7 +51,11 @@ class LinkArchiveController extends Controller
     public function delete(Request $request, int $id)
     {
         /** @var Link $link */
-        $link = Link::findOrFail($id);
+        $link = Link::with('post')->findOrFail($id);
+
+        if ($link->post->user_id !== $request->user()->id) {
+            abort(403);
+        }
 
         $file = $link->archive;
 

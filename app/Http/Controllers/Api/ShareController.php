@@ -17,6 +17,12 @@ class ShareController extends Controller
 
     public function get(Request $request, int $post_id)
     {
+        $post = Post::findOrFail($post_id);
+
+        if ($post->user_id !== $request->user()->id) {
+            abort(403);
+        }
+
         Share::clearExpired();
         $shares = Share::postIs($post_id)->get();
 
@@ -28,6 +34,10 @@ class ShareController extends Controller
     public function store(Request $request, int $post_id)
     {
         $post = Post::findOrFail($post_id);
+
+        if ($post->user_id !== $request->user()->id) {
+            abort(403);
+        }
 
         $validated = $this->validate($request, [
             'expiration' => [
