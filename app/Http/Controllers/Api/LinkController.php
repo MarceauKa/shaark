@@ -68,6 +68,7 @@ class LinkController extends Controller
     {
         /** @var Link $link */
         $link = Link::findOrFail($id);
+        $this->authorizePostOwner($link->post);
         $data = collect($request->validated());
 
         $link->fill($data->only([
@@ -99,6 +100,7 @@ class LinkController extends Controller
     {
         /** @var Link $link */
         $link = Link::with('post')->findOrFail($id);
+        $this->authorizePostOwner($link->post);
 
         if ($link->hasArchive()) {
             Storage::disk('archives')->delete($link->archive);

@@ -55,6 +55,7 @@ class AlbumController extends Controller
     {
         /** @var Album $album */
         $album = Album::findOrFail($id);
+        $this->authorizePostOwner($album->post);
         $data = collect($request->validated());
 
         $album->fill($data->only('title', 'content')->toArray());
@@ -83,6 +84,7 @@ class AlbumController extends Controller
     {
         /** @var Album $album */
         $album = Album::with('post')->findOrFail($id);
+        $this->authorizePostOwner($album->post);
 
         $album->delete();
         $album->post->delete();

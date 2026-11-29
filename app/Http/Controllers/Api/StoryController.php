@@ -48,6 +48,7 @@ class StoryController extends Controller
     public function update(StoreStoryRequest $request, int $id)
     {
         $story = Story::with('post.tags')->findOrFail($id);
+        $this->authorizePostOwner($story->post);
         $data = collect($request->validated());
 
         $story->fill($data->only('title', 'slug', 'content')->toArray());
@@ -71,6 +72,7 @@ class StoryController extends Controller
     {
         /** @var Story $link */
         $story = Story::with('post')->findOrFail($id);
+        $this->authorizePostOwner($story->post);
 
         $story->post->delete();
         $story->delete();
