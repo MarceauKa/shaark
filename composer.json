@@ -14,13 +14,13 @@
     "authors": [
         {
             "name": "Marceau Casals",
-            "email": "marceau@404lab.fr",
-            "homepage": "https://www.404lab.fr",
+            "email": "marceau@casals.fr",
+            "homepage": "https://marceau.casals.fr",
             "role": "Developer"
         }
     ],
     "support": {
-        "email": "web@404lab.fr",
+        "email": "marceau+shaark@casals.fr",
         "issues": "https://github.com/MarceauKa/shaark/issues"
     },
     "require": {
