@@ -1,3 +1,9 @@
+# 1.2.45
+
+## Fixed
+
+- Authorize post owner for API update or delete (thanks to [carfeii](https://github.com/carfeii) for [#111](https://github.com/MarceauKa/shaark/issues/111),  [saaa99999999](https://github.com/saaa99999999) for [#110](https://github.com/MarceauKa/shaark/pull/110) and [p-w](https://github.com/p-w) for [#112](https://github.com/MarceauKa/shaark/pull/112))
+
 # 1.2.44
 
 ## Fixed
