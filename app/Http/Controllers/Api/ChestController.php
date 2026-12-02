@@ -45,6 +45,7 @@ class ChestController extends Controller
     public function update(StoreChestRequest $request, int $id)
     {
         $chest = Chest::findOrFail($id);
+        $this->authorizePostOwner($chest->post);
         $data = collect($request->validated());
 
         $chest->fill($data->only('title', 'content')->toArray());
@@ -67,6 +68,7 @@ class ChestController extends Controller
     {
         /** @var Chest $link */
         $chest = Chest::with('post')->findOrFail($id);
+        $this->authorizePostOwner($chest->post);
 
         $chest->post->delete();
         $chest->delete();
